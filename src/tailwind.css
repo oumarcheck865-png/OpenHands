@@ -23,6 +23,11 @@
   --color-content: var(--oh-color-content);
   --color-content-2: var(--oh-color-content-2);
 
+  /* Brand accent (landing / auth surfaces) */
+  --color-brand: var(--oh-brand);
+  --color-brand-foreground: var(--oh-brand-foreground);
+  --color-brand-soft: var(--oh-brand-soft);
+
   /* Semantic surface aliases */
   --color-surface: var(--oh-surface);
   --color-surface-raised: var(--oh-surface-raised);
@@ -75,6 +80,10 @@
   --oh-color-tertiary-light: var(--cool-grey-300);
   --oh-color-content: var(--cool-grey-100);
   --oh-color-content-2: var(--cool-grey-50);
+  /* Brand accent — electric indigo. Rebrandable: change these three values. */
+  --oh-brand: #5d5fef;
+  --oh-brand-foreground: #ffffff;
+  --oh-brand-soft: #8a8cff;
   --oh-background: var(--cool-grey-950);
   --oh-foreground: var(--cool-grey-100);
   --oh-surface: var(--cool-grey-925);

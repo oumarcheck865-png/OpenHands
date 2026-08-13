@@ -47,6 +47,7 @@ import { TelemetryConsentBanner } from "#/components/features/analytics/telemetr
 import { buildAgentCanvasPath } from "#/utils/base-path";
 import { useOnboardingCompletion } from "#/components/features/onboarding/use-onboarding-completion";
 import { NavigationProvider } from "#/context/navigation-context";
+import { AuthProvider } from "#/contexts/auth-context";
 import {
   applyColorTheme,
   readPersistedColorTheme,
@@ -100,10 +101,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
       </head>
       <body data-agent-server-ui="" className="m-0">
         <AgentServerUIRoot contentClassName="min-h-screen">
-          <ColorThemeApplier />
-          {children}
-          <Toaster toastOptions={TOAST_OPTIONS} />
-          <div id="modal-portal-exit" />
+          <AuthProvider>
+            <ColorThemeApplier />
+            {children}
+            <Toaster toastOptions={TOAST_OPTIONS} />
+            <div id="modal-portal-exit" />
+          </AuthProvider>
         </AgentServerUIRoot>
         <ScrollRestoration />
         <Scripts />
@@ -226,7 +229,18 @@ export const meta: MetaFunction = () => [
   { name: "description", content: "Let's Start Building!" },
 ];
 
+/** Routes that must render without the backend/onboarding bootstrap gate. */
+const PUBLIC_MARKETING_PATHS = new Set(["/", "/signin"]);
+
 export default function App() {
+  // The public landing page and auth screen live outside the app shell and
+  // must never be blocked by the agent-server bootstrap (no backend, no
+  // onboarding, no /server_info probe). Detect them up front.
+  const publicLocation = useLocation();
+  const isPublicMarketingRoute = PUBLIC_MARKETING_PATHS.has(
+    publicLocation.pathname,
+  );
+
   // Flag-based gate: in public mode (VITE_AUTH_REQUIRED=true) with no
   // session key yet, show the auth screen immediately — no network
   // round-trip needed.
@@ -313,6 +327,7 @@ export default function App() {
   // collection; the onboarding steps issue their own backend-specific queries.
   const config = useConfig({
     enabled:
+      !isPublicMarketingRoute &&
       !authMissing &&
       !showFirstRunOnboarding &&
       mainAppAuthAllowsBackendQueries,
@@ -335,6 +350,11 @@ export default function App() {
     active.backend.kind === "cloud" &&
     activeCloudHealth?.disabled === true &&
     isCloudBackendApiKeyOrNetworkHealthError(activeCloudHealth.lastError);
+
+  // Public marketing routes render immediately, bypassing every backend gate.
+  if (isPublicMarketingRoute) {
+    return <Outlet />;
+  }
 
   if (showFirstRunOnboarding) {
     return (
