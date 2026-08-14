@@ -1,3 +1,4 @@
+/* eslint-disable i18next/no-literal-string */
 import { FEATURES } from "./landing-content";
 
 export function LandingFeatures() {

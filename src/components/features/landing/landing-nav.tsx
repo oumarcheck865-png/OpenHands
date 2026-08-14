@@ -1,3 +1,4 @@
+/* eslint-disable i18next/no-literal-string */
 import { Link } from "react-router";
 import { ArrowRight } from "lucide-react";
 import { BRAND } from "#/config/brand";
@@ -6,8 +7,9 @@ import { BrandMark } from "./brand-mark";
 
 const NAV_LINKS = [
   { label: "Features", href: "#features" },
+  { label: "Demo", href: "#demo" },
   { label: "Collaboration", href: "#collaboration" },
-  { label: "Versions", href: "#versions" },
+  { label: "FAQ", href: "#faq" },
 ];
 
 export function LandingNav() {

@@ -1,3 +1,4 @@
+/* eslint-disable i18next/no-literal-string */
 import { Users, Check } from "lucide-react";
 import { COLLABORATION } from "./landing-content";
 
@@ -67,10 +68,26 @@ export function LandingCollaboration() {
             </div>
           </div>
           <div className="mt-4 space-y-3 font-sans text-sm">
-            <PresenceRow name="Ana" action="assigned the agent to #482" tone="brand" />
-            <PresenceRow name="Agent" action="pushed 3 commits · tests green" tone="success" />
-            <PresenceRow name="Marco" action="left a review comment" tone="muted" />
-            <PresenceRow name="Jules" action="resumed the conversation" tone="muted" />
+            <PresenceRow
+              name="Ana"
+              action="assigned the agent to #482"
+              tone="brand"
+            />
+            <PresenceRow
+              name="Agent"
+              action="pushed 3 commits · tests green"
+              tone="success"
+            />
+            <PresenceRow
+              name="Marco"
+              action="left a review comment"
+              tone="muted"
+            />
+            <PresenceRow
+              name="Jules"
+              action="resumed the conversation"
+              tone="muted"
+            />
           </div>
         </div>
       </div>

@@ -1,3 +1,4 @@
+/* eslint-disable i18next/no-literal-string */
 import React from "react";
 import {
   Link,
@@ -10,9 +11,7 @@ import { BRAND } from "#/config/brand";
 import { useAuth } from "#/contexts/auth-context";
 import { BrandMark } from "#/components/features/landing/brand-mark";
 
-export const meta: MetaFunction = () => [
-  { title: `Sign in — ${BRAND.name}` },
-];
+export const meta: MetaFunction = () => [{ title: `Sign in — ${BRAND.name}` }];
 
 export default function SignInRoute() {
   const navigate = useNavigate();

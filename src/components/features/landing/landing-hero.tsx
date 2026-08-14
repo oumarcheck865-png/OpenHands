@@ -1,20 +1,25 @@
+/* eslint-disable i18next/no-literal-string */
 import { Link } from "react-router";
-import { motion } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import { ArrowRight, Circle } from "lucide-react";
 import { BRAND } from "#/config/brand";
 import { useAuth } from "#/contexts/auth-context";
 import { METRICS } from "./landing-content";
 
-const container = {
+const container: Variants = {
   hidden: {},
   show: {
     transition: { staggerChildren: 0.08, delayChildren: 0.05 },
   },
 };
 
-const item = {
+const item: Variants = {
   hidden: { opacity: 0, y: 16 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.5, ease: "easeOut" as const },
+  },
 };
 
 export function LandingHero() {
@@ -106,7 +111,7 @@ export function LandingHero() {
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
+          transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" as const }}
         >
           <HeroTerminal />
         </motion.div>
