@@ -1,3 +1,4 @@
+/* eslint-disable i18next/no-literal-string */
 import { Link } from "react-router";
 import { Check } from "lucide-react";
 import { cn } from "#/utils/utils";

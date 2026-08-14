@@ -3,6 +3,8 @@ import { LandingHero } from "./landing-hero";
 import { LandingFeatures } from "./landing-features";
 import { LandingCollaboration } from "./landing-collaboration";
 import { LandingVersions } from "./landing-versions";
+import { LandingDemo } from "./landing-demo";
+import { LandingFAQ } from "./landing-faq";
 import { LandingFooter } from "./landing-footer";
 
 export function LandingPage() {
@@ -12,8 +14,10 @@ export function LandingPage() {
       <main>
         <LandingHero />
         <LandingFeatures />
+        <LandingDemo />
         <LandingCollaboration />
         <LandingVersions />
+        <LandingFAQ />
       </main>
       <LandingFooter />
     </div>
